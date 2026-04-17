@@ -129,8 +129,16 @@ predicted_class <- ifelse(
   "pos",
   "neg"
 ) |> as.factor()
-table(predicted_class, mod_data_balanced$class)
-table(predicted_class, mod_data$class)
+library(caret)
+confusionMatrix(
+  predicted_class,
+  mod_data$class,
+  mode = "everything",
+  positive = "pos"
+)
+
+# table(predicted_class, mod_data_balanced$class)
+# table(predicted_class, mod_data$class)
 roc(
   factor(mod_data$class, ordered = TRUE),
   factor(predicted_class, ordered = TRUE)
